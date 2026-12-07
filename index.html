@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waves &amp; Vibrations Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Permanent+Marker&display=swap">
+<style>
+:root{--bg:#e9dfc3;--panel:#fbf5e1;--plot:#fffaf0;--ink:#0d0d0d;--mut:#4d4636;--grid:#d9cca6;--line:#0d0d0d;--soft:#f2e4a6;--a:#1b44c8;--b:#d8271c;--y:#ffd60a;--r:#d8271c;--shc:#0d0d0d;--grain:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%20.9%20-.25'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='.55'/%3E%3C/svg%3E");color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--panel:#1b1b1b;--plot:#0a0a0a;--ink:#f4efdf;--mut:#a89f88;--grid:#2c2c2c;--line:#f4efdf;--soft:#262626;--a:#ffd60a;--b:#ff5a4d;--r:#ff4338;--shc:#ffd60a;--grain:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200%200%200%20.9%20-.25'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='.55'/%3E%3C/svg%3E");color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--panel:#1b1b1b;--plot:#0a0a0a;--ink:#f4efdf;--mut:#a89f88;--grid:#2c2c2c;--line:#f4efdf;--soft:#262626;--a:#ffd60a;--b:#ff5a4d;--r:#ff4338;--shc:#ffd60a;--grain:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='180'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200%200%200%20.9%20-.25'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='.55'/%3E%3C/svg%3E");color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:500 16px/1.5 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;background-color:var(--bg);background-image:var(--grain),radial-gradient(circle at 10% 16%,rgba(255,214,10,.14) 0 150px,transparent 152px),radial-gradient(circle at 92% 72%,rgba(230,48,39,.10) 0 190px,transparent 192px);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--panel);z-index:30}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.doodles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.doodles span{position:absolute;font-family:"Permanent Marker",cursive;opacity:.13;white-space:nowrap;line-height:1}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:10px 22px;background:var(--panel);border-bottom:4px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand h1{margin:0;font:400 clamp(1.1rem,3vw,1.6rem)/1.1 "Permanent Marker",cursive;letter-spacing:.02em;text-transform:uppercase}
+.brand p{margin:2px 0 0;font-size:.78rem;color:var(--mut);letter-spacing:.04em}
+s{text-decoration-color:var(--r);text-decoration-thickness:4px;color:var(--mut)}
+.icon{margin-left:auto;width:42px;height:42px;border-radius:4px 10px 5px 9px;border:3px solid var(--line);background:var(--y);color:#0d0d0d;cursor:pointer;display:grid;place-items:center;box-shadow:3px 3px 0 var(--shc)}
+.icon:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shc)}
+.shell{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:22px;display:grid;grid-template-columns:230px minmax(0,1fr) 300px;grid-template-areas:"nav stage ctl";gap:22px;align-items:start}
+nav{grid-area:nav;position:sticky;top:84px;display:flex;flex-direction:column;gap:4px}
+.stage{grid-area:stage;min-width:0}
+.panel{grid-area:ctl;position:sticky;top:84px;background:var(--panel);border:3px solid var(--line);border-radius:6px 16px 8px 14px;padding:16px;box-shadow:6px 6px 0 var(--shc)}
+.grp{font:400 .95rem "Permanent Marker",cursive;letter-spacing:.04em;text-transform:uppercase;color:var(--r);padding:16px 8px 6px;transform:rotate(-1.5deg)}
+.grp:first-child{padding-top:0}
+.item{display:flex;align-items:center;gap:10px;text-align:left;border:3px solid transparent;background:none;color:var(--ink);font:600 .95rem "Space Grotesk",system-ui,sans-serif;padding:7px 8px;border-radius:4px 10px 5px 9px;cursor:pointer;min-height:44px}
+.item:hover{background:var(--soft);border-color:var(--line)}
+.item[aria-current=true]{background:var(--y);color:#0d0d0d;border-color:var(--line);box-shadow:4px 4px 0 var(--shc);font-weight:700}
+.ch{flex:none;min-width:38px;text-align:center;font:400 .85rem "Permanent Marker",cursive;color:#fff;background:var(--r);border:2px solid #0d0d0d;border-radius:4px;padding:2px 4px;transform:rotate(-3deg)}
+.sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.chip{display:inline-block;font:400 .85rem "Permanent Marker",cursive;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--r);border:2px solid #0d0d0d;border-radius:4px;padding:2px 10px;transform:rotate(-2deg)}
+h2{margin:8px 0 0;font:400 clamp(1.8rem,4.5vw,2.8rem)/1.05 "Permanent Marker",cursive;letter-spacing:.01em;text-transform:uppercase;text-decoration:underline wavy var(--r) 3px;text-underline-offset:8px}
+.eq{font:italic 700 1.1rem "Cambria Math","STIX Two Math",Georgia,serif;background:var(--y);color:#0d0d0d;border:3px solid var(--line);border-radius:4px 12px 6px 10px;padding:8px 16px;transform:rotate(1.2deg);box-shadow:4px 4px 0 var(--shc)}
+.card{background:var(--plot);border:3px solid var(--line);border-radius:6px 16px 8px 14px;overflow:hidden;box-shadow:7px 7px 0 var(--shc)}
+canvas{display:block;width:100%;aspect-ratio:16/10}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-top:3px solid var(--line);background:var(--panel)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:4px 10px 5px 9px;border:3px solid var(--line);background:var(--panel);color:var(--ink);font:700 .95rem "Space Grotesk",system-ui,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--shc)}
+.btn.primary{background:var(--y);color:#0d0d0d;min-width:108px;justify-content:center}
+.seg{display:inline-flex;border:3px solid var(--line);border-radius:4px 10px 5px 9px;overflow:hidden}
+.seg button{min-height:36px;padding:0 11px;border:0;border-right:2px solid var(--line);background:none;color:var(--ink);font:600 .88rem "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--r);color:#fff}
+.keys{margin-left:auto;color:var(--mut);font-size:.8rem}
+kbd{font:700 .75rem "Space Grotesk",system-ui,sans-serif;background:var(--panel);border:2px solid var(--line);border-bottom-width:3px;border-radius:4px;padding:1px 6px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0 0}
+dl div{background:var(--panel);border:3px solid var(--line);border-radius:4px 12px 6px 10px;padding:10px 14px;box-shadow:4px 4px 0 var(--shc)}
+dl div:nth-child(3n+1){background:var(--panel)}
+dl div:nth-child(3n+2) dd b{color:var(--r)}
+dl div:nth-child(3n) dd b{color:var(--a)}
+dt{font:400 .82rem "Permanent Marker",cursive;letter-spacing:.03em;color:var(--mut)}
+dd{margin:2px 0 0;font-variant-numeric:tabular-nums}
+dd b{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+dd b.t{font-size:1.1rem}
+dd i{font-style:normal;color:var(--mut);margin-left:5px;font-size:.85rem}
+.about{margin-top:18px;background:var(--panel);border:3px solid var(--line);border-radius:6px 14px 8px 12px;padding:14px 18px;box-shadow:4px 4px 0 var(--shc)}
+.about h3{margin:0;font:400 1rem "Permanent Marker",cursive;letter-spacing:.04em;text-transform:uppercase;color:var(--r)}
+.about p{margin:6px 0 0;max-width:72ch}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ph h3{margin:0;font:400 1.3rem "Permanent Marker",cursive;text-transform:uppercase}
+.link{background:none;border:0;color:var(--r);font:700 .9rem "Space Grotesk",system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:2px;cursor:pointer;padding:6px 8px}
+#pre{margin-bottom:14px;padding-bottom:14px;border-bottom:3px dashed var(--line)}
+#pre:empty{display:none}
+#pre h4{margin:0 0 8px;font:400 .85rem "Permanent Marker",cursive;letter-spacing:.05em;text-transform:uppercase;color:var(--r)}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.pre button{min-height:36px;padding:0 12px;border-radius:4px 9px 5px 8px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:700 .85rem "Space Grotesk",system-ui,sans-serif;cursor:pointer;box-shadow:2px 2px 0 var(--shc)}
+.pre button:hover{background:var(--y);color:#0d0d0d}
+.pre button:active{transform:translate(2px,2px);box-shadow:none}
+.ctl{margin-bottom:16px}
+.ctl label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.93rem;font-weight:700;margin-bottom:4px}
+.ctl output{background:var(--y);color:#0d0d0d;border:2px solid var(--line);border-radius:4px;padding:0 8px;font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl .chk{justify-content:flex-start;cursor:pointer;min-height:36px}
+.ctl .chk input{accent-color:var(--r);width:22px;height:22px;margin:0 8px 0 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border:2px solid var(--line);border-radius:3px;background:linear-gradient(to right,var(--r) var(--p),var(--panel) var(--p))}
+input[type=range]::-moz-range-track{height:6px;border:2px solid var(--line);border-radius:3px;background:linear-gradient(to right,var(--r) var(--p),var(--panel) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--y);border:3px solid #0d0d0d;box-shadow:2px 2px 0 var(--shc)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--y);border:3px solid #0d0d0d}
+@media(max-width:1100px){.shell{grid-template-columns:210px minmax(0,1fr);grid-template-areas:"nav stage" "nav ctl"}.panel{position:static}}
+@media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "stage" "ctl";padding:14px;gap:16px}
+ nav{position:static;flex-direction:row;overflow-x:auto;gap:8px;padding:2px 2px 8px}
+ .grp,.ch,.keys{display:none}
+ .item{white-space:nowrap;border:3px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;min-height:42px}
+ .item[aria-current=true]{box-shadow:3px 3px 0 var(--shc)}
+ .top{padding:10px 14px}.brand p{display:none}canvas{aspect-ratio:4/3}.doodles span{font-size:3rem!important}}
+</style>
+</head>
+<body>
+<div class="doodles" aria-hidden="true"><span style="left:2%;top:14%;transform:rotate(-9deg);color:var(--y);font-size:5.5rem">OSCILLATE</span><span style="right:3%;top:32%;transform:rotate(7deg);color:var(--r);font-size:4rem">ƒ = 1/T</span><span style="left:6%;bottom:7%;transform:rotate(-4deg);color:var(--a);font-size:4.5rem">RESONANCE</span><span style="right:7%;bottom:5%;transform:rotate(11deg);color:var(--y);font-size:6rem">ω ω ω</span></div>
+<header class="top">
+ <div class="brand"><svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25L5 9l6 7 4.5-11L21 16l6-8 2 17z" style="fill:var(--y);stroke:#0d0d0d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="5" cy="8" r="1.9" style="fill:#0d0d0d"/><circle cx="15.5" cy="4.4" r="1.9" style="fill:#0d0d0d"/><circle cx="27" cy="7" r="1.9" style="fill:#0d0d0d"/><path d="M5 28h22" style="stroke:#0d0d0d" stroke-width="2.4" stroke-linecap="round"/></svg>
+ <div><h1>Waves &amp; Vibrations <s>Lab</s></h1><p>Interactive course companion</p></div></div>
+ <button id="theme" class="icon" aria-label="Switch between light and dark theme" title="Switch theme"></button>
+</header>
+<div class="shell">
+ <nav id="nav" aria-label="Experiments"></nav>
+ <main class="stage">
+  <div class="sh"><div><span class="chip" id="chap"></span><h2 id="title"></h2></div><div class="eq" id="eq"></div></div>
+  <div class="card"><canvas id="cv" role="img" aria-label="Simulation"></canvas>
+   <div class="bar"><button id="pp" class="btn primary"></button><button id="rs" class="btn"></button>
+    <div class="seg" id="seg" role="group" aria-label="Playback speed"></div>
+    <span class="keys"><kbd>Space</kbd> play · <kbd>R</kbd> restart · <kbd>←</kbd><kbd>→</kbd> switch</span></div></div>
+  <dl id="out"></dl>
+  <section class="about"><h3>About this experiment</h3><p id="note"></p></section>
+ </main>
+ <aside class="panel" aria-label="Controls"><div class="ph"><h3>Controls</h3><button id="reset" class="link">Reset values</button></div><div id="pre"></div><div id="ctl"></div></aside>
+</div>
+<script>
+const $=s=>document.querySelector(s),TAU=Math.PI*2,FF='"Permanent Marker","Space Grotesk",system-ui,sans-serif';
+const cv=$('#cv'),ctx=cv.getContext('2d'),oc=document.createElement('canvas');
+let W=1,H=1,t=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,spd=1,M,P,S={},last=performance.now(),sig='';
+function fit(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(fit).observe(cv);
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+function pal(){const s=getComputedStyle(document.documentElement),g=n=>s.getPropertyValue(n).trim();return{plot:g('--plot'),grid:g('--grid'),ink:g('--ink'),mut:g('--mut'),a:g('--a'),b:g('--b')}}
+function path(c,n,f,col,lw){c.beginPath();for(let i=0;i<=n;i++){const q=f(i);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.strokeStyle=col;c.lineWidth=lw;c.lineJoin='round';c.stroke()}
+function line(c,x1,y1,x2,y2,col,lw,dash){c.beginPath();c.setLineDash(dash||[]);c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=lw||1;c.stroke();c.setLineDash([])}
+function dot(c,x,y,r,fill,stroke){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
+function txt(c,s,x,y,col,al){c.fillStyle=col;c.font='13px '+FF;c.textAlign=al||'left';c.fillText(s,x,y)}
+
+const modes=[
+{name:'Simple harmonic motion',
+ note:'SHM is the shadow of uniform circular motion. The dot turns at ω around the circle and its shadow follows x = A cos(ωt + φ). Speed peaks as x crosses zero, and the acceleration is always −ω²x.',
+ c:[['A','Amplitude',.2,1,.05,.8,'m'],['w','Angular frequency ω',1,10,.5,4,'rad/s'],['ph','Initial phase φ',-180,180,15,0,'°']],
+ out:p=>{const x=p.A*Math.cos(p.w*t+p.ph*Math.PI/180);return[['Frequency f = ω/2π',(p.w/TAU).toFixed(2)+' Hz'],['Period T',(TAU/p.w).toFixed(2)+' s'],['Max speed ωA',(p.w*p.A).toFixed(2)+' m/s'],['Max acceleration ω²A',(p.w*p.w*p.A).toFixed(2)+' m/s²'],['Displacement x now',x.toFixed(2)+' m']]},
+ draw(c,w,h,t,p,C){const R=Math.min(w*.13,h*.26),cx=w*.17,cy=h*.36,ay=cy+R+34,th=p.w*t+p.ph*Math.PI/180,px=cx+R*Math.cos(th),py=cy-R*Math.sin(th);
+  c.beginPath();c.arc(cx,cy,R,0,TAU);c.strokeStyle=C.mut;c.lineWidth=1.5;c.stroke();
+  line(c,cx-R-8,cy,cx+R+8,cy,C.grid,1);line(c,cx,cy-R-8,cx,cy+R+8,C.grid,1);
+  line(c,cx,cy,px,py,C.a,2);line(c,px,py,px,ay,C.b,1,[4,4]);
+  line(c,cx-R,ay,cx+R,ay,C.ink,2);dot(c,cx,ay,3,C.ink);dot(c,px,py,6,C.a);dot(c,px,ay,8,C.b);
+  txt(c,'Circle of radius A',cx,cy-R-14,C.mut,'center');txt(c,'Shadow = x(t)',cx,ay+22,C.mut,'center');
+  const g0=w*.36,gw=w-g0-16,lh=h/3,T=TAU/p.w,Wt=2*T,tt=t%Wt,ph=p.ph*Math.PI/180;
+  const fs=[s=>Math.cos(p.w*s+ph),s=>-Math.sin(p.w*s+ph),s=>-Math.cos(p.w*s+ph)],cols=[C.a,C.b,C.ink],nm=['x = A cos(ωt + φ)','v = −ωA sin(ωt + φ)','a = −ω²A cos(ωt + φ)'];
+  line(c,g0+tt/Wt*gw,0,g0+tt/Wt*gw,h,C.mut,1,[4,5]);
+  for(let i=0;i<3;i++){const y0=lh*(i+.5),u=lh*.34;if(i)line(c,g0-10,lh*i,w,lh*i,C.grid,1);line(c,g0,y0,g0+gw,y0,C.grid,1);
+   path(c,160,k=>[g0+k/160*gw,y0-fs[i](k/160*Wt)*u],cols[i],2.5);dot(c,g0+tt/Wt*gw,y0-fs[i](tt)*u,5,cols[i]);txt(c,nm[i],g0,lh*i+16,C.mut)}}},
+{name:'Forced vibration & resonance',
+ note:'A sinusoidal force F₀cos(Ωt) drives the mass. The transient dies out and the mass settles at the driving frequency Ω. Sweep Ω through the peak: displacement resonance sits at √(ω₀² − 2α²), just below ω₀, and gets sharper as damping falls.',
+ c:[['m','Mass',.5,5,.1,2,'kg'],['k','Spring stiffness',50,400,10,200,'N/m'],['r','Damping r',1,40,1,5,'N·s/m'],['F','Force amplitude F₀',.5,5,.5,1,'N'],['W','Driving frequency Ω',.5,20,.1,8,'rad/s']],
+ pre:[['Ch. 5 Example 1',{m:1,k:100,r:8,F:1,W:8}],['Light damping',{m:2,k:200,r:2,F:1,W:10}],['Heavy damping',{m:2,k:200,r:30,F:1,W:10}]],
+ init(){S={x:0,v:0,hist:[]}},
+ step(d){const n=20,h=d/n,w2=P.k/P.m,al=P.r/(2*P.m);let tt=t-d;for(let i=0;i<n;i++){const a=-w2*S.x-2*al*S.v+P.F/P.m*Math.cos(P.W*tt);S.v+=a*h;S.x+=S.v*h;tt+=h}
+  S.hist.push([t,S.x]);while(S.hist.length&&S.hist[0][0]<t-10)S.hist.shift()},
+ out:p=>{const w2=p.k/p.m,al=p.r/(2*p.m),w0=Math.sqrt(w2),A=p.F/p.m/Math.hypot(w2-p.W*p.W,2*al*p.W),ph=Math.atan2(2*al*p.W,w2-p.W*p.W)*180/Math.PI,ok=w2>2*al*al;
+  return[['Natural ω₀',w0.toFixed(2)+' rad/s'],['Resonance Ω_A',ok?Math.sqrt(w2-2*al*al).toFixed(2)+' rad/s':'no peak'],['Amplitude A',(A*1000).toFixed(1)+' mm'],['Peak A_max',ok?(p.F/p.m/(2*al*Math.sqrt(w2-al*al))*1000).toFixed(1)+' mm':'—'],['Phase lag Φ',ph.toFixed(0)+'°']]},
+ draw(c,w,h,t,p,C){const pl=44,pr=14,iw=w-pl-pr,th=h*.56,w2=p.k/p.m,al=p.r/(2*p.m),w0=Math.sqrt(w2),WM=20;
+  const Af=O=>p.F/p.m/Math.hypot(w2-O*O,2*al*O);
+  let ym=0;for(let i=0;i<=200;i++)ym=Math.max(ym,Af(i*WM/200));ym*=1.12;
+  const X=O=>pl+O/WM*iw,Y=a=>th-24-a/ym*(th-52);
+  line(c,pl,Y(0),w-pr,Y(0),C.grid,1);line(c,pl,Y(p.F/p.k),w-pr,Y(p.F/p.k),C.grid,1,[3,4]);txt(c,'F₀/k',4,Y(p.F/p.k)+4,C.mut);
+  [0,5,10,15,20].forEach(o=>txt(c,o,X(o),Y(0)+14,C.mut,'center'));
+  line(c,X(w0),30,X(w0),Y(0),C.mut,1,[4,5]);txt(c,'ω₀',X(w0)+4,40,C.mut);
+  path(c,200,i=>[X(i*WM/200),Y(Af(i*WM/200))],C.a,2.5);
+  if(w2>2*al*al){const OA=Math.sqrt(w2-2*al*al);dot(c,X(OA),Y(Af(OA)),5,C.plot,C.a)}
+  line(c,X(p.W),Y(0),X(p.W),Y(Af(p.W)),C.b,1.5,[4,4]);dot(c,X(p.W),Y(Af(p.W)),6,C.b);
+  txt(c,'Amplitude A versus driving frequency Ω (rad/s)',pl,16,C.mut);
+  line(c,0,th,w,th,C.grid,1);
+  const cy=th+(h-th)/2,u=((h-th)/2-18)/ym,A=Af(p.W);
+  c.save();c.beginPath();c.rect(0,th+1,w,h-th);c.clip();
+  line(c,pl,cy,w-pr,cy,C.grid,1);line(c,pl,cy-A*u,w-pr,cy-A*u,C.b,1,[5,5]);line(c,pl,cy+A*u,w-pr,cy+A*u,C.b,1,[5,5]);
+  if(S.hist.length>1)path(c,S.hist.length-1,i=>[pl+(S.hist[i][0]-(t-10))/10*iw,cy-S.hist[i][1]*u],C.a,2);
+  c.restore();
+  txt(c,'Displacement x(t): the transient fades, the steady state stays',pl,h-6,C.mut)}},
+{name:'Simple pendulum',
+ note:'The period depends on length and gravity, not on mass. For small angles it is 2π√(L/g) and the motion is SHM. Start it from a large angle and the real pendulum (teal) falls behind the small-angle model (amber).',
+ c:[['L','Length',.3,3,.1,1,'m'],['g','Gravity g',1,25,.1,9.8,'m/s²'],['th','Starting angle',5,80,5,20,'°']],
+ chg(k){if(k=='th')reset()},
+ pre:[['Earth',{g:9.8}],['Moon',{g:1.6}],['Jupiter',{g:24.8}],['Big swing',{th:80}]],
+ init(){S={a:P.th*Math.PI/180,v:0}},
+ step(d){const n=20,h=d/n;for(let i=0;i<n;i++){S.v+=-(P.g/P.L)*Math.sin(S.a)*h;S.a+=S.v*h}},
+ out:p=>{const T0=TAU*Math.sqrt(p.L/p.g),a=p.th*Math.PI/180,T=T0*(1+a*a/16+11*Math.pow(a,4)/3072);return[['T₀ = 2π√(L/g)',T0.toFixed(2)+' s'],['True period',T.toFixed(2)+' s'],['Angle now',(S.a*180/Math.PI).toFixed(1)+'°'],['Small-angle model',(p.th*Math.cos(Math.sqrt(p.g/p.L)*t)).toFixed(1)+'°']]},
+ draw(c,w,h,t,p,C){const px=w/2,py=26,Lp=(h-70)*(.35+.65*p.L/3),w0=Math.sqrt(p.g/p.L),a0=p.th*Math.PI/180,as=a0*Math.cos(w0*t);
+  line(c,px-70,py,px+70,py,C.ink,4);line(c,px,py,px,py+Lp+20,C.grid,1,[4,5]);
+  c.beginPath();c.arc(px,py,Lp,Math.PI/2-a0,Math.PI/2+a0);c.setLineDash([3,5]);c.strokeStyle=C.mut;c.lineWidth=1;c.stroke();c.setLineDash([]);
+  const bob=(a,col,r,al)=>{const x=px+Lp*Math.sin(a),y=py+Lp*Math.cos(a);c.globalAlpha=al;line(c,px,py,x,y,col,2);dot(c,x,y,r,col);c.globalAlpha=1};
+  bob(as,C.b,12,.6);bob(S.a,C.a,14,1);
+  txt(c,'● Exact motion',16,22,C.a);txt(c,'● Small-angle SHM',16,40,C.b)}},
+{name:'Superposition & beats',
+ note:'Two waves of nearly equal frequency add to a wave that swells and fades: beats at |f₁ − f₂|. The thin outline marks the swell. On the left, wave 1 plotted against wave 2 traces a Lissajous figure; try the presets to see how frequency ratio and phase shape it.',
+ c:[['f1','Frequency 1',1,6,.1,4,'Hz'],['f2','Frequency 2',1,6,.1,4.5,'Hz'],['A2','Amplitude 2',.2,1,.1,1,''],['dl','Phase of wave 2',0,180,15,0,'°']],
+ pre:[['Beats',{f1:4,f2:4.5,A2:1,dl:0}],['Circle',{f1:4,f2:4,A2:1,dl:90}],['2 : 1 figure',{f1:2,f2:4,A2:1,dl:90}],['3 : 2 figure',{f1:3,f2:2,A2:1,dl:0}]],
+ out:p=>{const d=Math.abs(p.f1-p.f2);return[['Beat frequency',d.toFixed(2)+' Hz'],['Beat period',d>.01?(1/d).toFixed(2)+' s':'—'],['Mean frequency',((p.f1+p.f2)/2).toFixed(2)+' Hz'],['Max amplitude',(1+p.A2).toFixed(2)],['Min amplitude',Math.abs(1-p.A2).toFixed(2)]]},
+ draw(c,w,h,t,p,C){const g0=w*.4,gw=w-g0-14,lh=h/3,dl=p.dl*Math.PI/180,W=4,u=lh*.2,cx=w*.2,cy=h/2,R=Math.min(w*.17,h*.38);
+  const y1=s=>Math.cos(TAU*p.f1*s),y2=s=>p.A2*Math.cos(TAU*p.f2*s+dl);
+  line(c,cx-R,cy,cx+R,cy,C.grid,1);line(c,cx,cy-R,cx,cy+R,C.grid,1);
+  path(c,300,i=>{const s=t-3+i/100;return[cx+R*y1(s),cy-R*y2(s)]},C.a,2);dot(c,cx+R*y1(t),cy-R*y2(t),5,C.b);
+  txt(c,'Wave 1 (x) against wave 2 (y)',cx,cy+R+22,C.mut,'center');
+  const X=s=>g0+(s-(t-W))/W*gw,nm=['Wave 1','Wave 2','Sum'],cols=[C.a,C.b,C.ink],fs=[y1,y2,s=>y1(s)+y2(s)];
+  for(let i=0;i<3;i++){const y0=lh*(i+.5);if(i)line(c,g0-10,lh*i,w,lh*i,C.grid,1);line(c,g0,y0,g0+gw,y0,C.grid,1);
+   path(c,400,k=>{const s=t-W+k*W/400;return[X(s),y0-fs[i](s)*u]},cols[i],i==2?2.5:1.8);txt(c,nm[i],g0,lh*i+16,C.mut)}
+  const y0=lh*2.5;for(const sg of[1,-1])path(c,400,k=>{const s=t-W+k*W/400;return[X(s),y0-sg*Math.sqrt(1+p.A2*p.A2+2*p.A2*Math.cos(TAU*(p.f2-p.f1)*s+dl))*u]},C.mut,1)}},
+{name:'Doppler effect',
+ note:'A moving source bunches its wavefronts together ahead of it and stretches them behind, so the pitch rises ahead and drops behind. At the wave speed the fronts pile into a shock; faster than that they form a Mach cone. The view follows the source.',
+ c:[['f','Source frequency',1,4,.5,2,'Hz'],['v','Source speed (× wave speed)',0,1.5,.05,.5,'']],
+ pre:[['At rest',{v:0}],['Subsonic',{v:.5}],['Mach 1',{v:1}],['Supersonic',{v:1.4}]],
+ out:p=>{const v=p.v;return[['Pitch ahead',v<1?(p.f/(1-v)).toFixed(2)+' Hz':'shock front'],['Pitch behind',(p.f/(1+v)).toFixed(2)+' Hz'],['Wavelength ahead',v<1?((1-v)*100).toFixed(0)+'% of λ₀':'piled up'],['Wavelength behind',((1+v)*100).toFixed(0)+'% of λ₀'],['Mach number',v.toFixed(2)]]},
+ draw(c,w,h,t,p,C){const cx=w/2,cy=h/2,sc=w*.16,Tm=w/sc/2+.5;
+  for(let k=Math.max(0,Math.floor((t-Tm)*p.f));k<=Math.floor(t*p.f);k++){const age=t-k/p.f;if(age<=0)continue;c.globalAlpha=Math.max(0,1-age/Tm);c.beginPath();c.arc(cx-p.v*sc*age,cy,sc*age,0,TAU);c.strokeStyle=C.a;c.lineWidth=1.8;c.stroke()}
+  c.globalAlpha=1;
+  if(p.v>1){const al=Math.asin(1/p.v);for(const s of[-1,1])line(c,cx,cy,cx-Math.cos(al)*w,cy+s*Math.sin(al)*w,C.b,1.5,[5,5])}
+  dot(c,cx,cy,8,C.b);if(p.v>0)line(c,cx+12,cy,cx+12+p.v*40,cy,C.b,3);
+  dot(c,w-26,cy,6,C.ink);dot(c,26,cy,6,C.ink);txt(c,'Ahead',w-26,cy-14,C.mut,'center');txt(c,'Behind',26,cy-14,C.mut,'center')}},
+{name:'Travelling waves',
+ note:'Two waves pass through each other and simply add. Give them slightly different frequencies to see beats, or send wave 2 backward. The dashed line marks one point along the string; watch it move up and down.',
+ c:[['A1','Wave 1 amplitude',.2,1,.05,.8,''],['f1','Wave 1 frequency',.2,1.5,.05,.5,'Hz'],['l1','Wave 1 wavelength',.8,4,.1,2,'m'],
+    ['A2','Wave 2 amplitude',.2,1,.05,.6,''],['f2','Wave 2 frequency',.2,1.5,.05,.6,'Hz'],['l2','Wave 2 wavelength',.8,4,.1,2,'m'],
+    ['back','Wave 2 travels backward','c',false]],
+ out:p=>[['Speed 1 (f × λ)',(p.f1*p.l1).toFixed(2)+' m/s'],['Speed 2 (f × λ)',(p.f2*p.l2).toFixed(2)+' m/s'],['Period 1',(1/p.f1).toFixed(2)+' s'],['Beat frequency',Math.abs(p.f1-p.f2).toFixed(2)+' Hz']],
+ draw(c,w,h,t,p,C){const L=6,pad=18,iw=w-2*pad,lh=h/3,u=lh*.23,cols=[C.a,C.b,C.ink],nm=['Wave 1','Wave 2','Sum'];
+  const y1=x=>p.A1*Math.sin(TAU*(x/p.l1-p.f1*t)),y2=x=>p.A2*Math.sin(TAU*(x/p.l2+(p.back?1:-1)*p.f2*t)),fs=[y1,y2,x=>y1(x)+y2(x)];
+  line(c,pad+iw/2,0,pad+iw/2,h,C.mut,1,[4,5]);
+  for(let i=0;i<3;i++){const cy=lh*(i+.5);
+   if(i)line(c,0,lh*i,w,lh*i,C.grid,1);
+   line(c,pad,cy,w-pad,cy,C.grid,1);
+   path(c,iw/2,k=>[pad+k*2,cy-fs[i](k*2/iw*L)*u],cols[i],i==2?3:2);
+   dot(c,pad+iw/2,cy-fs[i](L/2)*u,5,cols[i]);
+   txt(c,nm[i],pad,lh*i+18,C.mut)}}},
+{name:'Standing waves',
+ note:'A string pinned at both ends can only hold waves that fit exactly. Each fit is a harmonic: the circles are nodes that never move, and the string swings fastest halfway between them. Turn on the components to see two travelling waves building the pattern.',
+ c:[['n','Harmonic number',1,8,1,3,''],['f1','Fundamental frequency',.1,1,.05,.4,'Hz'],['A','Amplitude',.2,1,.05,.8,''],['comp','Show the two travelling waves','c',true]],
+ out:p=>[['Frequency (n × f₁)',(p.n*p.f1).toFixed(2)+' Hz'],['Wavelength (2L ÷ n)',(2/p.n).toFixed(2)+' L'],['Nodes (with ends)',p.n+1],['Antinodes',p.n]],
+ draw(c,w,h,t,p,C){const pad=30,iw=w-2*pad,cy=h/2,u=h*.2,n=p.n,ph=TAU*n*p.f1*t,P1=Math.PI*n;
+  line(c,pad,cy,w-pad,cy,C.grid,1);
+  for(const s of[1,-1])path(c,200,i=>[pad+i/200*iw,cy-s*2*p.A*Math.sin(P1*i/200)*u],C.mut,1);
+  c.setLineDash([]);
+  if(p.comp){path(c,200,i=>[pad+i/200*iw,cy-p.A*Math.sin(P1*i/200-ph)*u],C.a,2);path(c,200,i=>[pad+i/200*iw,cy-p.A*Math.sin(P1*i/200+ph)*u],C.b,2)}
+  path(c,240,i=>[pad+i/240*iw,cy-2*p.A*Math.sin(P1*i/240)*Math.cos(ph)*u],C.ink,3.5);
+  line(c,pad,cy-h*.36,pad,cy+h*.36,C.ink,4);line(c,w-pad,cy-h*.36,w-pad,cy+h*.36,C.ink,4);
+  for(let k=0;k<=n;k++)dot(c,pad+k/n*iw,cy,5,C.plot,C.ink);
+  if(p.comp){txt(c,'right-moving',pad+10,20,C.a);txt(c,'left-moving',pad+110,20,C.b);txt(c,'sum',pad+200,20,C.ink)}}},
+{name:'Mass-spring & damping',
+ note:'With no damping the mass swings forever at ω₀ = √(k/m) and energy trades between kinetic (K) and spring (U). Add damping: the dashed envelope shows the decay, and at critical damping the mass returns fastest without overshooting. Use start velocity to see the phase constant change.',
+ c:[['m','Mass',.2,3,.1,1,'kg'],['k','Spring stiffness',2,40,1,16,'N/m'],['b','Damping',0,8,.05,.2,'kg/s'],['x0','Start displacement',.1,1,.05,.7,'m'],['v0','Start velocity',-2,2,.1,0,'m/s']],
+ chg(k){if(k=='x0'||k=='v0')reset()},
+ pre:[['Undamped',{m:1,k:16,b:0,x0:.7,v0:0}],['Underdamped',{m:1,k:16,b:.5,x0:.7,v0:0}],['Critical',{m:1,k:16,b:8,x0:.7,v0:0}],['Overdamped',{m:.5,k:16,b:7,x0:.7,v0:0}]],
+ init(){S={x:P.x0,v:P.v0,hist:[]}},
+ step(d){const n=10,h=d/n;for(let i=0;i<n;i++){const a=(-P.k*S.x-P.b*S.v)/P.m;S.v+=a*h;S.x+=S.v*h}
+  S.hist.push([t,S.x]);while(S.hist.length&&S.hist[0][0]<t-8)S.hist.shift()},
+ out:p=>{const z=p.b/(2*Math.sqrt(p.k*p.m)),w0=Math.sqrt(p.k/p.m);
+  return[['ω₀ = √(k/m)',w0.toFixed(2)+' rad/s'],['γ = b/2m',(p.b/(2*p.m)).toFixed(2)+' s⁻¹'],['Regime',z<.98?'Underdamped':z<1.02?'Critical':'Overdamped'],['Damped period T_d',z<1?(TAU/(w0*Math.sqrt(1-z*z))).toFixed(2)+' s':'none'],['Log decrement δ',z<1?(TAU*z/Math.sqrt(1-z*z)).toFixed(2):'—'],['Energy',(.5*p.k*S.x*S.x+.5*p.m*S.v*S.v).toFixed(2)+' J']]},
+ draw(c,w,h,t,p,C){const pad=20,top=h*.34,cy=top/2,ex=w/2,mx=ex+S.x*w*.27,hw=26,N=28;
+  line(c,ex,10,ex,top-4,C.mut,1,[4,5]);
+  c.fillStyle=C.ink;c.fillRect(pad-8,cy-34,8,68);
+  path(c,N,i=>[pad+(mx-hw-pad)*i/N,cy+(i==0||i==N?0:(i%4==1?-13:i%4==3?13:0))],C.ink,2);
+  c.fillStyle=C.a;c.fillRect(mx-hw,cy-hw,hw*2,hw*2);
+  txt(c,'rest position',ex+6,18,C.mut);
+  {const E0=.5*p.k*p.x0*p.x0+.5*p.m*p.v0*p.v0||1,bx=w-84,bh=top-34;[[.5*p.m*S.v*S.v,C.b,'K'],[.5*p.k*S.x*S.x,C.a,'U']].forEach((q,i)=>{const hh=Math.min(1,q[0]/E0)*bh;c.fillStyle=q[1];c.fillRect(bx+i*38,top-16-hh,24,hh);txt(c,q[2],bx+i*38+12,top-3,C.mut,'center')})}
+  const g0=top+14,gh=h-g0-26,mid=g0+gh/2,iw=w-2*pad;
+  line(c,pad,mid,w-pad,mid,C.grid,1);line(c,pad,g0,w-pad,g0,C.grid,1);line(c,pad,g0+gh,w-pad,g0+gh,C.grid,1);
+  txt(c,'Displacement over the last 8 seconds',pad,h-8,C.mut);
+  if(p.b/(2*p.m)<Math.sqrt(p.k/p.m)){c.setLineDash([5,5]);for(const s of[1,-1]){c.beginPath();let st=0;for(let i=0;i<=80;i++){const tau=t-8+i/10;if(tau<0)continue;const X=pad+i/80*iw,Y=mid-s*Math.max(p.x0,Math.hypot(p.x0,p.v0/Math.sqrt(p.k/p.m)))*Math.exp(-p.b/(2*p.m)*tau)*gh/2*.92;st?c.lineTo(X,Y):c.moveTo(X,Y);st=1}c.strokeStyle=C.b;c.lineWidth=1.5;c.stroke()}c.setLineDash([])}
+  if(S.hist.length>1){path(c,S.hist.length-1,i=>[pad+(S.hist[i][0]-(t-8))/8*iw,mid-S.hist[i][1]*gh/2*.92],C.a,2.5);
+   dot(c,pad+iw,mid-S.x*gh/2*.92,5,C.a)}}},
+{name:'Single-slit diffraction',
+ note:'Light passing through a narrow slit spreads out. The intensity follows I = I₀ (sin β / β)² with β = πa sinθ / λ, and dark fringes sit where a sinθ = mλ. A narrower slit or longer wavelength gives a wider central band.',
+ c:[['lam','Wavelength',400,700,10,550,'nm'],['a','Slit width',10,200,5,50,'µm'],['L','Screen distance',.5,3,.1,1.5,'m']],
+ pre:[['Red light',{lam:650}],['Violet light',{lam:420}],['Narrow slit',{a:15}],['Wide slit',{a:150}]],
+ out:p=>{const l=p.lam*1e-9,a=p.a*1e-6;return[['First dark fringe',(Math.asin(Math.min(1,l/a))*180/Math.PI).toFixed(2)+'°'],['Central band width',(2*l*p.L/a*1000).toFixed(1)+' mm'],['Slit ÷ wavelength',(a/l).toFixed(0)]]},
+ draw(c,w,h,t,p,C){const pl=40,pr=14,iw=w-pl-pr,ph=h*.6,lam=p.lam*1e-9,a=p.a*1e-6,YM=.06,col=wl(p.lam).join(',');
+  const I=y=>{const b=Math.PI*a*Math.sin(Math.atan(y/p.L))/lam;return b?Math.pow(Math.sin(b)/b,2):1};
+  const X=y=>pl+(y+YM)/(2*YM)*iw,Yp=i=>ph-26-i*(ph-52),y1=p.L*Math.tan(Math.asin(Math.min(1,lam/a)));
+  line(c,pl,Yp(0),w-pr,Yp(0),C.grid,1);
+  if(y1<YM){for(const s of[-1,1])line(c,X(s*y1),Yp(0),X(s*y1),Yp(1),C.mut,1,[4,5]);txt(c,'1st dark fringe',X(y1)+4,34,C.mut)}
+  path(c,400,i=>{const y=-YM+i/400*2*YM;return[X(y),Yp(I(y))]},C.a,2.5);
+  txt(c,'Intensity across the screen',pl,16,C.mut);
+  [-60,-30,0,30,60].forEach(m=>txt(c,m+' mm',X(m/1000),Yp(0)+14,C.mut,'center'));
+  c.fillStyle='#05090b';c.fillRect(pl,ph+8,iw,h-ph-24);
+  for(let x=0;x<iw;x+=2){const y=-YM+(x+1)/iw*2*YM,v=Math.pow(I(y),.55);c.fillStyle='rgba('+col+','+v.toFixed(3)+')';c.fillRect(pl+x,ph+8,2,h-ph-24)}
+  txt(c,'What you would see on the screen',pl,h-4,C.mut)}},
+{name:'Ripple tank',
+ note:'Two sources make circular ripples. Where crests meet crests the water rises high (teal); where a crest meets a trough they cancel. Change the spacing, wavelength or phase offset and the bright lines swing and multiply.',
+ c:[['f','Frequency',.5,3,.1,1.5,'Hz'],['l','Wavelength',.5,3,.1,1.2,'m'],['d','Source spacing',.5,4,.1,2.4,'m'],['ph','Phase offset',0,180,5,0,'°']],
+ out:p=>[['Wave speed (f × λ)',(p.f*p.l).toFixed(2)+' m/s'],['Spacing ÷ wavelength',(p.d/p.l).toFixed(2)],['Bright lines',p.ph==0?2*Math.floor(p.d/p.l)+1:'—'],['Phase offset',p.ph+'°']],
+ draw(c,w,h,t,p,C){const cs=4,gw=Math.ceil(w/cs),gh=Math.ceil(h/cs);if(oc.width!=gw||oc.height!=gh){oc.width=gw;oc.height=gh}
+  const o=oc.getContext('2d'),im=o.createImageData(gw,gh),D=im.data,bg=hex(C.plot),pa=hex(C.a),pb=hex(C.b);
+  const sc=w/10,k=TAU/p.l,om=TAU*p.f,sx=.8*sc,ya=h/2-p.d*sc/2,yb=h/2+p.d*sc/2,ph=p.ph*Math.PI/180;
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const X=(x+.5)*cs,Y=(y+.5)*cs,r1=Math.hypot(X-sx,Y-ya)/sc,r2=Math.hypot(X-sx,Y-yb)/sc;
+   const v=(Math.sin(k*r1-om*t)/Math.pow(1+r1,.35)+Math.sin(k*r2-om*t+ph)/Math.pow(1+r2,.35))*.7,m=Math.min(1,Math.abs(v)),T=v>0?pa:pb,i=4*(y*gw+x);
+   D[i]=bg[0]+(T[0]-bg[0])*m;D[i+1]=bg[1]+(T[1]-bg[1])*m;D[i+2]=bg[2]+(T[2]-bg[2])*m;D[i+3]=255}
+  o.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,0,0,w,h);
+  dot(c,sx,ya,6,C.ink,C.plot);dot(c,sx,yb,6,C.ink,C.plot);txt(c,'S1',sx+10,ya+4,C.ink);txt(c,'S2',sx+10,yb+4,C.ink)}}
+];
+
+const order=['Simple harmonic motion','Mass-spring & damping','Simple pendulum','Forced vibration & resonance','Superposition & beats','Travelling waves','Doppler effect','Standing waves','Ripple tank','Single-slit diffraction'];
+modes.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));
+const META={'Simple harmonic motion':['2',0,'x = A cos(ωt + φ)   ẍ = −ω²x'],'Mass-spring & damping':['3–4',0,'mẍ + bẋ + kx = 0'],'Simple pendulum':['3',0,'θ̈ = −(g/L) sin θ   T ≈ 2π√(L/g)'],'Forced vibration & resonance':['5',0,'ẍ + 2αẋ + ω₀²x = (F₀/m) cos Ωt'],
+'Superposition & beats':['6',1,'y = y₁ + y₂   f_beat = |f₁ − f₂|'],'Travelling waves':['7',1,'y = A sin(kx − ωt)   v = fλ'],'Doppler effect':['8',1,"f′ = f / (1 ∓ v_s / v)"],'Standing waves':['9',1,'y = 2A sin(kx) cos(ωt)'],'Ripple tank':['9',1,'d sin θ = mλ'],'Single-slit diffraction':['10',1,'I = I₀ (sin β / β)²']};
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function wl(l){let r=0,g=0,b=0;if(l<440){r=(440-l)/60;b=1}else if(l<490){g=(l-440)/50;b=1}else if(l<510){g=1;b=(510-l)/20}else if(l<580){r=(l-510)/70;g=1}else if(l<645){r=1;g=(645-l)/65}else r=1;return[r,g,b].map(v=>Math.round(255*v))}
+const svg=(p,f)=>'<svg viewBox="0 0 24 24" width="18" height="18" '+(f?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"')+' aria-hidden="true">'+p+'</svg>';
+const IC={play:svg('<path d="M8 5v14l11-7z"/>',1),pause:svg('<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>',1),redo:svg('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>'),sun:svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),moon:svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')};
+let IN={},cur=0;
+const root=document.documentElement,effDark=()=>{const a=root.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function paintTheme(){$('#theme').innerHTML=effDark()?IC.sun:IC.moon}
+try{const s=localStorage.getItem('wl-theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+$('#theme').onclick=()=>{const n=effDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('wl-theme',n)}catch(e){}paintTheme()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme);paintTheme();
+const fmt=v=>{const m=/^(-?\d+(?:\.\d+)?)\s*(.*)$/.exec(String(v));return m?'<b>'+m[1]+'</b><i>'+m[2]+'</i>':'<b class="t">'+v+'</b>'};
+function sync(){$('#pp').innerHTML=(paused?IC.play:IC.pause)+'<span>'+(paused?'Play':'Pause')+'</span>';$('#pp').setAttribute('aria-pressed',!paused)}
+function reset(){t=0;sig='';M.init&&M.init()}
+function buildNav(){const n=$('#nav'),gl=['Oscillations · Ch. 2–5','Waves & optics · Ch. 6–10'];let g=-1;
+ modes.forEach((m,i)=>{const mt=META[m.name];if(mt[1]!==g){g=mt[1];const h=document.createElement('div');h.className='grp';h.textContent=gl[g];n.appendChild(h)}
+  const b=document.createElement('button'),c=document.createElement('span'),s=document.createElement('span');b.className='item';c.className='ch';c.textContent=mt[0];s.textContent=m.name;b.append(c,s);b.onclick=()=>go(i);n.appendChild(b)})}
+function go(i){location.hash=slug(modes[i].name)}
+const fromHash=()=>{const h=location.hash.slice(1),i=modes.findIndex(m=>slug(m.name)===h);return i<0?0:i};
+function build(){const box=$('#ctl'),pre=$('#pre');box.innerHTML='';pre.innerHTML='';P={};IN={};
+ const fill=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
+ M.c.forEach(([k,l,a,b,s,v,u])=>{const d=document.createElement('div');d.className='ctl';
+  if(a==='c'){P[k]=b;d.innerHTML='<label class="chk"><input type="checkbox"'+(b?' checked':'')+'><span></span></label>';d.querySelector('span').textContent=l;d.querySelector('input').onchange=e=>{P[k]=e.target.checked}}
+  else{P[k]=v;d.innerHTML='<label for="i_'+k+'"><span></span><output>'+v+' '+u+'</output></label><input id="i_'+k+'" type="range" min="'+a+'" max="'+b+'" step="'+s+'" value="'+v+'">';d.querySelector('span').textContent=l;
+   const el=d.querySelector('input'),o=d.querySelector('output');IN[k]=el;fill(el);el.oninput=()=>{P[k]=+el.value;o.textContent=el.value+' '+u;fill(el);M.chg&&M.chg(k)}}
+  box.appendChild(d)});
+ if(M.pre){pre.innerHTML='<h4>Presets</h4><div class="pre"></div>';M.pre.forEach(q=>{const b=document.createElement('button');b.textContent=q[0];b.onclick=()=>{for(const k in q[1]){if(IN[k]){IN[k].value=q[1][k];IN[k].dispatchEvent(new Event('input'))}}reset();paused=false;sync()};pre.lastChild.appendChild(b)})}}
+function setMode(i){cur=i;M=modes[i];const mt=META[M.name];build();reset();
+ $('#chap').textContent='Chapter '+mt[0];$('#title').textContent=M.name;$('#eq').textContent=mt[2];$('#note').textContent=M.note;
+ cv.setAttribute('aria-label',M.name+' simulation');document.title=M.name+' · Waves & Vibrations Lab';
+ document.querySelectorAll('.item').forEach((b,j)=>b.setAttribute('aria-current',j==i))}
+$('#pp').onclick=()=>{paused=!paused;sync()};
+$('#rs').innerHTML=IC.redo+'<span>Restart</span>';
+$('#rs').onclick=()=>{reset();paused=false;sync()};
+$('#reset').onclick=()=>setMode(cur);
+[.25,.5,1,2].forEach(v=>{const b=document.createElement('button');b.textContent=v+'×';b.setAttribute('aria-pressed',v===1);b.onclick=()=>{spd=v;[...$('#seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#seg').appendChild(b)});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const tag=e.target.tagName,inp=tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA';
+ if(e.key===' '&&tag!=='BUTTON'&&!inp){e.preventDefault();$('#pp').click()}
+ else if((e.key==='r'||e.key==='R')&&!inp)$('#rs').click();
+ else if(!inp&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))go((cur+(e.key==='ArrowRight'?1:modes.length-1))%modes.length)});
+addEventListener('hashchange',()=>setMode(fromHash()));
+function loop(ts){const dt=Math.min((ts-last)/1000,.05);last=ts;
+ if(!paused){const d=dt*spd;t+=d;M.step&&M.step(d)}
+ ctx.clearRect(0,0,W,H);M.draw(ctx,W,H,t,P,pal());
+ const r=M.out(P),s=JSON.stringify(r);
+ if(s!==sig){sig=s;$('#out').innerHTML=r.map(q=>'<div><dt>'+q[0]+'</dt><dd>'+fmt(q[1])+'</dd></div>').join('')}
+ requestAnimationFrame(loop)}
+buildNav();setMode(fromHash());sync();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
